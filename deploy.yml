@@ -1,0 +1,12 @@
+- name: Deploy Docker Container
+  hosts: target
+  become: yes
+
+  tasks:
+    - name: Run nginx container
+      docker_container:
+        name: mynginx
+        image: nginx
+        state: started
+        ports:
+          - "80:80"
